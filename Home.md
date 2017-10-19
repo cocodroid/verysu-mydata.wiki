@@ -7,19 +7,23 @@ Welcome to the verysu-mydata wiki!<br/>
 1. 配置源数据源：sourceDataSource和目的数据源：destDataSource
 2. 配置源表的sql和目的表的sql
   batchSize指定批量数，delete指定是否在迁移过程删除原表数据。
-  例子1）默认迁移，包含原主键
+  
+  **例子1）默认迁移，包含原主键**
+
   `<mydata:mydata batchSize="1000" id="mydata">
         <mydata:sourceTable sql="select * from user1" delete="false" ></mydata:sourceTable>
         <mydata:destTable sql="insert into user2(id,username,age) values(?,?,?)"></mydata:destTable>
    </mydata:mydata>`
 
-  例子2）根据目的表自增主键
+  **例子2）根据目的表自增主键**
+
   `<mydata:mydata batchSize="1000" id="mydata">
         <mydata:sourceTable sql="select * from user1" delete="false" ></mydata:sourceTable>
         <mydata:destTable sql="insert into user2(username,age) values(?,?)"></mydata:destTable>
    </mydata:mydata>`
 
-  例子3）指定主键生成策略（时间戳TimestampAndRandomCharIdStrategy或者雪花算法SnowflakeIdStrategy）或者继承AbstractIdStrategy 来自定义主键生成策略
+  **例子3）指定主键生成策略（时间戳TimestampAndRandomCharIdStrategy或者雪花算法SnowflakeIdStrategy）或者继承AbstractIdStrategy 来自定义主键生成策略**
+
   `<mydata:mydata batchSize="1000" id="mydata">
         <mydata:sourceTable sql="select * from user1 where id > 100000" delete="false" ></mydata:sourceTable>
         <mydata:destTable sql="insert into user4(id,username,age,createTime) values(?,?,?,NOW())" idField="id"
